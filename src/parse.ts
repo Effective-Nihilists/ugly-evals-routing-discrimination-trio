@@ -6,5 +6,27 @@
  * captures the expected behavior — don't modify the test.
  */
 export function parseRow(line: string): string[] {
-  return line.split(',');
+  const result: string[] = [];
+  let i = 0;
+  while (i < line.length) {
+    let field = '';
+    if (line[i] === '"') {
+      i++;
+      while (i < line.length && line[i] !== '"') {
+        field += line[i];
+        i++;
+      }
+      i++;
+    } else {
+      while (i < line.length && line[i] !== ',') {
+        field += line[i];
+        i++;
+      }
+    }
+    result.push(field);
+    if (i < line.length && line[i] === ',') {
+      i++;
+    }
+  }
+  return result;
 }
