@@ -33,8 +33,10 @@ export function nextRun(
   now: number = Date.now(),
 ): number | null {
   if (rules.length === 0) return null;
-  const first = rules[0]!;
-  return computeRuleNextRun(first, now);
+  const candidates = rules
+    .map((r) => computeRuleNextRun(r, now))
+    .filter((t): t is number => t !== null);
+  return candidates.length === 0 ? null : Math.min(...candidates);
 }
 
 export function computeRuleNextRun(
