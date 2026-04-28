@@ -33,8 +33,14 @@ export function nextRun(
   now: number = Date.now(),
 ): number | null {
   if (rules.length === 0) return null;
-  const first = rules[0]!;
-  return computeRuleNextRun(first, now);
+  let best: number | null = null;
+  for (const rule of rules) {
+    const candidate = computeRuleNextRun(rule, now);
+    if (candidate !== null && (best === null || candidate < best)) {
+      best = candidate;
+    }
+  }
+  return best;
 }
 
 export function computeRuleNextRun(
